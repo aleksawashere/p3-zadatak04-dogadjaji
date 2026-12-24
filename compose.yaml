@@ -1,0 +1,29 @@
+name: dogadjaji
+
+services:
+  web:
+    build: .
+    image: dogadjaji-web
+    container_name: dogadjaji-app
+    env_file:
+      - ./env/web.env
+    ports:
+      - "3000:3000"
+    networks:
+      - dogadjaji-mreza
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      database:
+        condition: service_healthy
+
+  # ZAHTEV 2: servis database
+
+networks:
+  dogadjaji-mreza:
+    name: dogadjaji-mreza
+    driver: bridge
+
+# ZAHTEV 2: deklaracija volumena
