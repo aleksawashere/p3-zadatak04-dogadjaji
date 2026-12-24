@@ -19,11 +19,25 @@ services:
       database:
         condition: service_healthy
 
-  # ZAHTEV 2: servis database
+  database:
+    image: postgres:17
+    container_name: dogadjaji-baza
+    env_file:
+      - ./env/database.env
+    networks:
+      - dogadjaji-mreza
+    volumes:
+      - dogadjaji-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U student -d dogadjaji"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 networks:
   dogadjaji-mreza:
     name: dogadjaji-mreza
     driver: bridge
 
-# ZAHTEV 2: deklaracija volumena
+volumes:
+  dogadjaji-pgdata:

@@ -1,1 +1,7 @@
-# ZAHTEV 1: napisati Dockerfile za razvojni režim (node:24-alpine, /app, npm run dev, port 3000)
+FROM node:24-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["npm", "run", "dev"]
