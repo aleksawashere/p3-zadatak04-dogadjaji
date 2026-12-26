@@ -19,10 +19,7 @@ services:
       database:
         condition: service_healthy
 
-  database:
-    # ZAHTEV 2: imidž, ime kontejnera i env fajl
-
-    # ZAHTEV 2: mreža, volumen za podatke i healthcheck
+  # ZAHTEV 2: servis database
 
 networks:
   dogadjaji-mreza:

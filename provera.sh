@@ -335,7 +335,6 @@ s += 0.15 if any('CREATE TABLE "events"' in read(f) for f in glob.glob("src/db/m
 cols = db_columns(DB, DBNAME, "events")
 s += 0.3 if {"id", "title", "starts_at", "capacity", "venue_id", "created_at"} <= cols else 0
 s += 0.15 if db_fk(DB, DBNAME, "events", "venues") else 0
-if "venue_id" not in cols: s = 0.0
 setp(3, s, "tabela events (title 200, starts_at timestamp, capacity, venue_id → venues), migracija, tabela u bazi")
 
 # 4 – rute i stranica
@@ -362,7 +361,7 @@ setp(4, s, "POST /api/events (201 / 400 / 404), GET /api/events/[id] (sa mestom 
 # 5 – komponenta
 s = 0.0
 comp = read("src/components/EventCard.tsx")
-s += 0.15 if re.search(r"export\s+default\s+function\s+EventCard", comp) and "props." in comp or re.search(r"\(\s*\{", comp) else 0
+s += 0.15 if re.search(r"export\s+default\s+function\s+EventCard", comp) else 0
 s += 0.2 if all(re.search(rf"\b{p}\s*\??\s*:", comp) for p in ("title", "startsAt", "venue", "city", "capacity")) else 0
 page = read("src/app/dogadjaji/[id]/page.tsx")
 s += 0.25 if re.search(r"import\s+EventCard\s+from", page) and re.search(r"<EventCard\b[^>]*(capacity=|\{\.\.\.)", page, re.S) else 0

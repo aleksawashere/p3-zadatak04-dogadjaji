@@ -1,4 +1,4 @@
-import { integer, pgTable, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import { pgTable, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 
 // mesta održavanja – postoje u pripremi
 export const venues = pgTable("venues", {
@@ -8,8 +8,4 @@ export const venues = pgTable("venues", {
     createdAt: timestamp("created_at").defaultNow(),
 });
 
-// events: tabela za zahtev 3
-export const events = pgTable("events", {
-    id: uuid().primaryKey().defaultRandom(),
-    // ZAHTEV 3: kolone title, startsAt, capacity, venueId i createdAt
-});
+// ZAHTEV 3: tabela events
