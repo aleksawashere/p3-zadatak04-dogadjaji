@@ -1,5 +1,4 @@
 type Props = {
-    // ZAHTEV 5: props title, startsAt, venue, city i capacity
     title: string;
     startsAt: string;
     venue: string;
@@ -7,14 +6,13 @@ type Props = {
     capacity: number;
 };
 
-export default function EventCard(props: Props) {
+export default function EventCard({ title, startsAt, venue, city, capacity }: Props) {
     return (
-        <div className="rounded-lg border p-4 shadow-sm">
-            {/* ZAHTEV 5: naslov, mesto i grad, datum i broj mesta */}
-            <h1 className="text-2xl font-bold">{props.title}</h1>
-            <p>{props.venue}, {props.city}</p>
-            <p>Datum: {new Date(props.startsAt).toLocaleDateString("sr-RS")}</p>
-            <p>Mesta: {props.capacity}</p>
+        <div className="rounded-lg border p-6 shadow-sm">
+            <h1 className="text-2xl font-bold">{title}</h1>
+            <p className="mt-2 text-gray-600">{venue}, {city}</p>
+            <p className="text-gray-600">Datum: {new Date(startsAt).toLocaleDateString("sr-RS")}</p>
+            <p className="mt-2 font-semibold">Mesta: {capacity}</p>
         </div>
     );
 }
