@@ -11,7 +11,7 @@ Vaš zadatak je da aplikaciju dokerizujete i dodate **događaje** – upis novog
 ## Projekat
 
 - Sve komande se pokreću iz root direktorijuma projekta.
-- Mesta za dopunu su u fajlovima označena komentarom `ZAHTEV n`. Novi fajlovi se prave na putanjama navedenim u zahtevima.
+- Mesta za dopunu su u fajlovima označena komentarom `ZAHTEV n`. Kod se samo dopisuje ispod tih komentara.
 - U ovom primeru se neki delovi pišu ceo – zato su sva imena (image, kontejneri, mreža, volumen, baza) navedena u zahtevima i moraju se prepisati tačno.
 - Korisnik, lozinka i ime baze su u `env/database.env`, a adresa baze i adresa servera (`API_URL`) u `env/web.env`.
 
@@ -19,7 +19,7 @@ Vaš zadatak je da aplikaciju dokerizujete i dodate **događaje** – upis novog
 
 ### Zahtev 1 – Dockerfile (5 poena)
 
-Napisati `Dockerfile` za pokretanje aplikacije u razvojnom režimu.
+Dopuniti `Dockerfile` za pokretanje aplikacije u razvojnom režimu.
 
 - Bazni image je `node:24-alpine`, a radni folder u image-u `/app`.
 - Prvo se kopiraju samo `package.json` i `package-lock.json` i instaliraju paketi, a zatim ostatak projekta.
@@ -30,7 +30,7 @@ Image se pravi pod imenom `dogadjaji-web`.
 
 ### Zahtev 2 – compose.yaml (5 poena)
 
-Servis `web` je već opisan u `compose.yaml` i čeka da baza bude zdrava. Dopisati servis `database`:
+Servis `web` je već opisan u `compose.yaml` i čeka da baza bude zdrava. Dopuniti servis `database`:
 
 - koristi image `postgres:17`, a kontejner se zove `dogadjaji-baza`;
 - koristi promenljive iz `./env/database.env` i povezan je na mrežu `dogadjaji-mreza`;
@@ -42,7 +42,7 @@ Na dnu fajla deklarisati volumen `dogadjaji-pgdata`.
 
 ### Zahtev 3 – Šema i migracija (5 poena)
 
-U `src/db/schema.ts` dodati tabelu `events`. Svaki događaj se održava na jednom mestu.
+U `src/db/schema.ts` dopuniti tabelu `events`. Svaki događaj se održava na jednom mestu.
 
 | Polje u kodu | Kolona u bazi | Tip i pravila |
 |---|---|---|
@@ -66,7 +66,7 @@ Za novu tabelu generisati i primeniti migraciju. Migracija se pokreće **u konte
 
 ### Zahtev 5 – Komponenta i props (5 poena)
 
-Napraviti komponentu `EventCard` (`src/components/EventCard.tsx`) koja prima props `title`, `startsAt`, `venue`, `city` i `capacity`. Komponenta prikazuje:
+Dopuniti komponentu `EventCard` (`src/components/EventCard.tsx`) koja prima props `title`, `startsAt`, `venue`, `city` i `capacity`. Komponenta prikazuje:
 
 - naslov događaja,
 - red `<mesto>, <grad>` (npr. `Sava Centar, Beograd`),

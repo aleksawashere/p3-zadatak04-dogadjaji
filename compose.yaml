@@ -20,10 +20,12 @@ services:
         condition: service_healthy
 
   database:
+    # ZAHTEV 2: imidž, ime kontejnera i env fajl
     image: postgres:17
     container_name: dogadjaji-baza
     env_file:
       - ./env/database.env
+    # ZAHTEV 2: mreža, volumen za podatke i healthcheck
     networks:
       - dogadjaji-mreza
     volumes:
@@ -39,5 +41,6 @@ networks:
     name: dogadjaji-mreza
     driver: bridge
 
+# ZAHTEV 2: deklaracija volumena
 volumes:
   dogadjaji-pgdata:

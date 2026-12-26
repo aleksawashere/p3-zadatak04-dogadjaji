@@ -8,9 +8,10 @@ export const venues = pgTable("venues", {
     createdAt: timestamp("created_at").defaultNow(),
 });
 
-// događaji – svaki događaj se održava na jednom mestu
+// events: tabela za zahtev 3
 export const events = pgTable("events", {
     id: uuid().primaryKey().defaultRandom(),
+    // ZAHTEV 3: kolone title, startsAt, capacity, venueId i createdAt
     title: varchar({ length: 200 }).notNull(),
     startsAt: timestamp("starts_at").notNull(),
     capacity: integer().notNull(),
