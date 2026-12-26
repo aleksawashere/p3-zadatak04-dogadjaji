@@ -1,1 +1,11 @@
-# ZAHTEV 1: napisati Dockerfile za razvojni režim (node:24-alpine, /app, npm run dev, port 3000)
+FROM node:24-alpine
+WORKDIR /app
+# ZAHTEV 1: kopirati package.json i package-lock.json
+
+# ZAHTEV 1: instalirati pakete
+
+# ZAHTEV 1: kopirati ostatak projekta
+
+# ZAHTEV 1: dokumentovati port aplikacije
+
+# ZAHTEV 1: pokrenuti razvojni server (npm run dev)
